@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navidad en Familia | Galería Fotográfica | Björn Studio</title>
+  <meta name="description" content="Galería privada de sesión fotográfica navideña en familia por Björn Studio." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!--
+    CÓMO PONER LAS FOTOS DE LA FAMILIA
+
+    Son 11 fotos. Busca (Ctrl + F) "FOTO 1", "FOTO 2"... hasta "FOTO 11".
+    En cada una cambia solo lo que está entre comillas en src="...".
+
+    Ejemplo:   src="fotos/mi-foto.jpg"
+
+    FOTO 1         Portada
+    FOTO 2 y 3     La Sesión
+    FOTO 4 a 11    Galería
+  -->
+
+  <!-- Árbol de facetas, se reutiliza en el menú y en el pie -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arbol" viewBox="0 0 120 212">
+      <polygon points="60,44 31,96 60,76" fill="#2b7a60" />
+      <polygon points="60,44 89,96 60,76" fill="#1f6650" />
+      <polygon points="31,96 60,88 60,76" fill="#17503f" />
+      <polygon points="89,96 60,88 60,76" fill="#3a9073" />
+      <polygon points="60,74 18,140 60,115" fill="#2b7a60" />
+      <polygon points="60,74 102,140 60,115" fill="#1f6650" />
+      <polygon points="18,140 60,132 60,115" fill="#17503f" />
+      <polygon points="102,140 60,132 60,115" fill="#3a9073" />
+      <polygon points="60,108 2,190 60,159" fill="#2b7a60" />
+      <polygon points="60,108 118,190 60,159" fill="#1f6650" />
+      <polygon points="2,190 60,182 60,159" fill="#17503f" />
+      <polygon points="118,190 60,182 60,159" fill="#3a9073" />
+      <polygon points="52,184 60,182 60,208 52,208" fill="#8f1c2b" />
+      <polygon points="60,182 68,184 68,208 60,208" fill="#6d1220" />
+      <polygon points="60,8 60,28 40,28" fill="#d8ab57" />
+      <polygon points="60,8 80,28 60,28" fill="#f0cd86" />
+      <polygon points="40,28 60,28 60,50" fill="#b98a39" />
+      <polygon points="60,28 80,28 60,50" fill="#d8ab57" />
+    </symbol>
+  </svg>
+
+  <!-- Nieve -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Menú -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <svg class="brand-tree" aria-hidden="true"><use href="#arbol" /></svg>
+        <span>Navidad en Familia</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#historia">La sesión</a>
+        <a href="#galeria">Galería</a>
+        <button id="toggle-snow" class="snow-btn" type="button" title="Activar o pausar nieve">
+          <span class="snow-dot"></span> Nieve
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PORTADA ==================== -->
+    <section id="inicio" class="hero">
+      <div class="hero-media">
+        <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 1: PORTADA  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+        <img
+          src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85"
+          alt="Familia celebrando la Navidad"
+          loading="eager" fetchpriority="high" />
+        <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 1  ▲▲▲▲▲▲▲▲▲▲ -->
+
+        <!-- Facetas sobre la orilla de la foto (computadora) -->
+        <svg class="facets facets-side" viewBox="0 0 600 800" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 60,70 105,0" fill="#0b2c23" />
+          <polygon points="0,0 0,120 60,70" fill="#134536" />
+          <polygon points="0,120 120,195 60,70" fill="#0b2c23" />
+          <polygon points="0,120 0,270 120,195" fill="#2b7a60" />
+          <polygon points="0,270 70,330 120,195" fill="#134536" />
+          <polygon points="0,270 0,400 70,330" fill="#2b7a60" />
+          <polygon points="0,400 135,480 70,330" fill="#17503f" />
+          <polygon points="0,400 0,560 135,480" fill="#1f6650" />
+          <polygon points="0,560 65,620 135,480" fill="#134536" />
+          <polygon points="0,560 0,690 65,620" fill="#0b2c23" />
+          <polygon points="0,690 110,740 65,620" fill="#134536" />
+          <polygon points="0,690 0,800 110,740" fill="#17503f" />
+          <polygon points="0,800 90,800 110,740" fill="#0f3a2e" />
+          <polygon points="105,0 60,70 210,40" fill="#2b7a60" />
+          <polygon points="60,70 120,195 165,150" fill="#d8ab57" />
+          <polygon points="120,195 70,330 235,300" fill="#1f6650" />
+          <polygon points="70,330 135,480 150,420" fill="#8f1c2b" />
+          <polygon points="135,480 65,620 225,560" fill="#17503f" />
+          <polygon points="65,620 110,740 160,700" fill="#d8ab57" />
+          <polygon points="110,740 90,800 215,800" fill="#2b7a60" />
+        </svg>
+
+        <!-- Facetas sobre la orilla de la foto (celular y tablet) -->
+        <svg class="facets facets-bottom" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,220 70,160 0,115" fill="#0b2c23" />
+          <polygon points="0,220 120,220 70,160" fill="#134536" />
+          <polygon points="120,220 195,100 70,160" fill="#0b2c23" />
+          <polygon points="120,220 270,220 195,100" fill="#2b7a60" />
+          <polygon points="270,220 330,150 195,100" fill="#134536" />
+          <polygon points="270,220 400,220 330,150" fill="#2b7a60" />
+          <polygon points="400,220 480,85 330,150" fill="#17503f" />
+          <polygon points="400,220 560,220 480,85" fill="#1f6650" />
+          <polygon points="560,220 620,155 480,85" fill="#134536" />
+          <polygon points="560,220 690,220 620,155" fill="#0b2c23" />
+          <polygon points="690,220 740,110 620,155" fill="#134536" />
+          <polygon points="690,220 800,220 740,110" fill="#17503f" />
+          <polygon points="800,220 800,130 740,110" fill="#0f3a2e" />
+          <polygon points="0,115 70,160 40,10" fill="#2b7a60" />
+          <polygon points="70,160 195,100 150,55" fill="#d8ab57" />
+          <polygon points="195,100 330,150 300,-15" fill="#1f6650" />
+          <polygon points="330,150 480,85 420,70" fill="#8f1c2b" />
+          <polygon points="480,85 620,155 560,-5" fill="#17503f" />
+          <polygon points="620,155 740,110 700,60" fill="#d8ab57" />
+          <polygon points="740,110 800,130 800,5" fill="#2b7a60" />
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <h1>
+          <span>Magia,</span>
+          <span>calidez</span>
+          <span>y familia</span>
+        </h1>
+        <p>
+          Una colección íntima de instantes, sonrisas y abrazos capturados esta Navidad.
+          Cada fotografía guarda el brillo especial de estar juntos.
+        </p>
+        <div class="hero-actions">
+          <a href="#galeria" class="btn btn-gold">Ver la galería</a>
+          <a href="#historia" class="text-link">Detalles de la sesión</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LA SESIÓN ==================== -->
+    <section id="historia" class="story-section">
+      <div class="container story-grid">
+        <div class="story-collage reveal">
+          <div class="collage-frame main-frame">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 2: LA SESIÓN, GRANDE  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 0.jpg"
+              alt="Retrato de la familia en la sesión navideña"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 2  ▲▲▲▲▲▲▲▲▲▲ -->
+          </div>
+          <div class="collage-frame accent-frame">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 3: LA SESIÓN, CHICA  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 00.jpg"
+              alt="Detalle de la sesión navideña"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 3  ▲▲▲▲▲▲▲▲▲▲ -->
+          </div>
+        </div>
+
+        <div class="story-text reveal">
+          <h2>Un capítulo para atesorar siempre</h2>
+          <p>
+            Entre luces cálidas y una casa llena de alegría, esta sesión fue diseñada
+            para capturar la esencia auténtica de su familia. Sin poses rígidas: solo
+            miradas cómplices, risas espontáneas y la magia de diciembre.
+          </p>
+          <dl class="session-stats">
+            <div>
+              <dt>Galería</dt>
+              <dd>8 fotografías</dd>
+            </div>
+            <div>
+              <dt>Temporada</dt>
+              <dd>Diciembre 2026</dd>
+            </div>
+            <div>
+              <dt>Descarga</dt>
+              <dd>Alta resolución</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERÍA ==================== -->
+    <section id="galeria" class="gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Galería de la sesión</h2>
+          <div class="filter-bar" role="group" aria-label="Filtrar fotografías">
+            <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+            <button class="filter-btn" data-filter="retratos" type="button">Retratos</button>
+            <button class="filter-btn" data-filter="arbol" type="button">Junto al Árbol</button>
+            <button class="filter-btn" data-filter="familia" type="button">Familia</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="gallery-item reveal" data-category="arbol">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 4: GALERÍA, Luces y Deseos  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 1.png"
+              alt="Foto navideña junto al árbol"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 4  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Luces y Deseos</h3>
+              <span class="item-tag">Junto al Árbol</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="arbol">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 5: GALERÍA, Noche de Luces  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 2.png"
+              alt="Momento navideño junto al árbol"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 5  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Noche de Luces</h3>
+              <span class="item-tag">Junto al Árbol</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="arbol">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 6: GALERÍA, Magia de Navidad  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 3.png"
+              alt="Recuerdo navideño junto al árbol"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 6  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Magia de Navidad</h3>
+              <span class="item-tag">Junto al Árbol</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="familia">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 7: GALERÍA, Siempre Juntos  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 4.png"
+              alt="Foto de la familia en Navidad"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 7  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Siempre Juntos</h3>
+              <span class="item-tag">Familia</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="familia">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 8: GALERÍA, Calidez de Hogar  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 5.png"
+              alt="La familia en su sesión navideña"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 8  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Calidez de Hogar</h3>
+              <span class="item-tag">Familia</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="familia">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 9: GALERÍA, Tradición Familiar  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 6.png"
+              alt="Recuerdo de la familia en Navidad"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 9  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Tradición Familiar</h3>
+              <span class="item-tag">Familia</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="retratos">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 10: GALERÍA, Brillo en la Mirada  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 7.png"
+              alt="Retrato navideño"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 10  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Brillo en la Mirada</h3>
+              <span class="item-tag">Retratos</span>
+            </div>
+          </article>
+
+          <article class="gallery-item reveal" data-category="retratos">
+            <!-- ▼▼▼▼▼▼▼▼▼▼  FOTO 11: GALERÍA, Recuerdo de Navidad  (vertical)  ▼▼▼▼▼▼▼▼▼▼ -->
+            <img
+              src="FOTO/FOTO 8.jpg"
+              alt="Retrato de la sesión navideña"
+              loading="lazy" />
+            <!-- ▲▲▲▲▲▲▲▲▲▲  FIN FOTO 11  ▲▲▲▲▲▲▲▲▲▲ -->
+            <div class="item-overlay">
+              <h3>Recuerdo de Navidad</h3>
+              <span class="item-tag">Retratos</span>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="gallery-note">Haz clic en cualquier fotografía para verla en pantalla completa.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visor de fotografía">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Anterior">&#10094;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <div class="lightbox-actions">
+          <span id="lightbox-counter"></span>
+          <button class="lightbox-download" id="lightbox-download" type="button" title="Descargar en máxima calidad">
+            ↓ Descargar HD
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <!-- Modal de opciones de descarga -->
+  <div class="download-modal" id="download-modal" aria-hidden="true" role="dialog" aria-label="Opciones de descarga">
+    <div class="download-dialog">
+      <button class="download-modal-close" id="download-modal-close" type="button" aria-label="Cerrar">&times;</button>
+      <h3>¿Cómo deseas descargar esta fotografía?</h3>
+      <p id="download-modal-name"></p>
+      <div class="download-options">
+        <button class="btn btn-gold" id="dl-with-frame" type="button">
+          Con marco de estudio
+        </button>
+        <button class="btn btn-line" id="dl-without-frame" type="button">
+          Sin marco (original)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <svg class="footer-tree" aria-hidden="true"><use href="#arbol" /></svg>
+      <p class="footer-message">Gracias por permitirnos ser parte de sus recuerdos navideños.</p>
+      <div class="footer-sign">
+        <p>Fotografía por
+          <a href="https://bjornstudio.com.mx" target="_blank" rel="noopener noreferrer" class="studio-link">Björn Studio</a>
+        </p>
+        <p><a href="https://bjornstudio.com.mx" target="_blank" rel="noopener noreferrer">https://bjornstudio.com.mx</a></p>
+        <p>&copy; 2026 Björn Studio. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
